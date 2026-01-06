@@ -2,6 +2,10 @@ import flet as ft
 import random
 import math
 
+
+
+
+
 def main(page: ft.Page):
     page.title = "Algorithme de Colonie de Fourmis"
     page.theme_mode = ft.ThemeMode.LIGHT
@@ -15,6 +19,23 @@ def main(page: ft.Page):
     ants_field = ft.TextField(label="Nombre de fourmis", value="15", width=150)
     iterations_field = ft.TextField(label="Itérations", value="100", width=150)
     
+    def calculer_distances():
+    #Calcule la matrice des distances entre tous les nœuds
+        distances = []
+        for i in range(len(nodes)):
+            row = []
+            for j in range(len(nodes)):
+                if i == j:
+                    row.append(0)
+                else:
+                    # Distance euclidienne
+                    dx = nodes[i][0] - nodes[j][0]
+                    dy = nodes[i][1] - nodes[j][1]
+                    distance = math.sqrt(dx * dx + dy * dy)
+                    row.append(distance)
+            distances.append(row)
+        return distances
+
     # Zone graphique
     graph_container = ft.Container(
         width=600,
@@ -26,7 +47,6 @@ def main(page: ft.Page):
     status_text = ft.Text("Prêt", size=16, color="green")
     
     def generer_nodes():
-        """Génère des positions aléatoires pour les nœuds"""
         nonlocal nodes
         try:
             num_nodes = int(nodes_field.value)
@@ -35,11 +55,14 @@ def main(page: ft.Page):
         
         nodes = []
         for _ in range(num_nodes):
-            x = random.uniform(50, 550)  # Marges de 50px
+            x = random.uniform(50, 550)
             y = random.uniform(50, 450)
             nodes.append((x, y))
         
+        distances = calculer_distances()
         print(f"{len(nodes)} nœuds générés")
+        print(f"Distance entre nœud 0 et 1 : {distances[0][1]:.2f}")
+        
         dessiner_graphe()
     
     def dessiner_graphe():
