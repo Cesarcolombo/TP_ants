@@ -1,7 +1,9 @@
 import flet as ft
 import random
 import math
-
+import time
+import threading 
+from ACO import AntColony
 
 
 def main(page: ft.Page):
@@ -11,7 +13,12 @@ def main(page: ft.Page):
     
     # Variables globales pour stocker les données
     nodes = []  # Liste des positions (x, y) des nœuds
-    
+    distances = []
+    pheromones = []
+    best_path = []
+    iteration = 0
+    running = False
+    stop_event = threading.Event()
     # Champs de saisie
     nodes_field = ft.TextField(label="Nombre de nœuds", value="20", width=150)
     ants_field = ft.TextField(label="Nombre de fourmis", value="15", width=150)
